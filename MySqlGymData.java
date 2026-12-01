@@ -1,34 +1,44 @@
 import java.util.List;
 
-/** STUDENT WORKSPACE: implement each operation using your MySQL schema and JDBC.
+/**
+ * Team version of the zyBooks MySqlGymData.
+ * Written once and shared: it only passes each call to ClassesData (Hammad)
+ * or MembershipData (Saeed). Each part keeps its own SQL in its own file,
+ * so the two parts can be built independently and merged without conflicts.
  * Do not modify the provided UI or the GymData interface.
- * The methods return display-oriented rows in the column order documented in README.
  */
 public class MySqlGymData implements GymData {
-    // TODO: create a JDBC connection using DatabaseConnection.open().
-    // TODO: implement SELECT/JOIN/aggregation queries for each page.
-    /** Return the six UI page tables in the exact display-column order specified in IMPLEMENTATION_GUIDE.md; never return null. */
+
+    /** Returns the rows of a page in the display-column order of that page; never null. */
     @Override public List<String[]> rows(String page) {
-        throw new UnsupportedOperationException("TODO: implement rows for " + page);
+        switch (page) {
+            case "Classes":     return ClassesData.classesRows();
+            case "Trainers":    return ClassesData.trainersRows();
+            case "Enrollments": return ClassesData.enrollmentsRows();
+            case "Members":     return MembershipData.membersRows();
+            case "Memberships": return MembershipData.membershipsRows();
+            case "Payments":    return MembershipData.paymentsRows();
+            default: throw new IllegalArgumentException("Unknown page: " + page);
+        }
     }
-    /** Return only confirmed/current registered member display names for this class; cancelled enrollments are excluded. */
+
     @Override public List<String> registeredMembers(String className) {
-        throw new UnsupportedOperationException("TODO: registeredMembers");
+        return ClassesData.registeredMembers(className);
     }
-    /** Return readable subscription history lines for the selected member; the UI displays each item on a new line. */
+
     @Override public List<String> subscriptionHistory(String memberName) {
-        throw new UnsupportedOperationException("TODO: subscriptionHistory");
+        return MembershipData.subscriptionHistory(memberName);
     }
-    /** Return readable class-assignment lines for the selected trainer. */
+
     @Override public List<String> trainerClasses(String trainerName) {
-        throw new UnsupportedOperationException("TODO: trainerClasses");
+        return ClassesData.trainerClasses(trainerName);
     }
-    /** Attempt enrollment, reject an active duplicate and full class, preserve appropriate history, and return a user-facing result message. */
+
     @Override public String enroll(String memberName, String className) {
-        throw new UnsupportedOperationException("TODO: enroll");
+        return ClassesData.enroll(memberName, className);
     }
-    /** Cancel the selected enrollment without deleting history; return a user-facing result message. */
+
     @Override public String cancel(String memberName, String className) {
-        throw new UnsupportedOperationException("TODO: cancel");
+        return ClassesData.cancel(memberName, className);
     }
 }
