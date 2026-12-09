@@ -11,6 +11,8 @@
 -- local development database zybooksdb.
 -- ============================================================
 
+USE zybooksdb;
+
 -- Enrollment (Hammad's table) references Member, so it must be dropped
 -- first. HammadPart.sql creates it again.
 DROP TABLE IF EXISTS Enrollment;
